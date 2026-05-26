@@ -1,0 +1,282 @@
+<ion-content [fullscreen]="true" [scrollY]="false">
+  <div id="mapa-principal"></div>
+
+  <section class="pedido-search-minimal">
+
+    <div class="cartel-bienvenida" *ngIf="mostrarCartelBienvenida" [class.ocultando]="cartelOcultando">
+      <div class="cartel-texto">
+        <strong>Haz tu pedido en segundos</strong>
+        <span>Llena origen y destino, confirma ambos puntos y toca Solicitar pedido.</span>
+      </div>
+      <button type="button" class="cartel-cerrar" (click)="cerrarCartelBienvenida()" aria-label="Cerrar ayuda inicial">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6L18 18M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="inputs-wrap" [class.subiendo]="cartelOcultando">
+
+    <!-- ── ORIGEN ──────────────────────────────────────── -->
+    <div class="floating-input origin-input"
+         [class.confirmado]="origenConfirmado"
+         [class.activo]="pasoActivo === 'origen' && !origenConfirmado">
+      <span class="ubicacion-badge origen-badge">ORIG</span>
+      <input
+        class="direccion-input"
+        type="text"
+        [(ngModel)]="direccionOrigenInput"
+        placeholder="Ej: Cll 13 con Crr 20"
+        [disabled]="origenConfirmado"
+        (keyup.enter)="buscarOrigenAproximado()"
+      />
+      <div class="input-actions">
+        <button class="btn-pedir icon-only" type="button"
+                (click)="buscarOrigenAproximado()"
+                [disabled]="buscandoRuta || origenConfirmado"
+                aria-label="Buscar origen aproximado">
+          <ion-icon *ngIf="!buscandoRuta" name="search-outline"></ion-icon>
+          <span *ngIf="buscandoRuta">...</span>
+        </button>
+        <button type="button" class="icon-action clear"
+                *ngIf="origenConfirmado && !rutaTrazada"
+                (click)="limpiarOrigenSeleccionado()"
+                [disabled]="buscandoRuta"
+                aria-label="Quitar origen seleccionado">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6L18 18M18 6L6 18"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-action danger compass"
+                (click)="irAUbicacionActualComoOrigen()"
+                [disabled]="buscandoRuta"
+                aria-label="Usar ubicacion actual como origen">
+          <ion-icon name="compass-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="coincidencias-lista" *ngIf="coincidenciasOrigen.length > 1">
+      <button type="button" class="coincidencia-item"
+              *ngFor="let opcion of coincidenciasOrigen; let i = index"
+              (click)="seleccionarCoincidenciaOrigen(i)">
+        <span class="coincidencia-label">{{ opcion.etiqueta }}</span>
+        <span class="coincidencia-distancia">{{ opcion.distancia }}</span>
+      </button>
+    </div>
+
+    <div class="confirmacion-ubicacion" *ngIf="tieneOrigenMarcado() && !origenConfirmado">
+      <button type="button" class="confirmar-btn" (click)="confirmarOrigenDefinitivo()">
+        Confirmar origen definitivo
+      </button>
+    </div>
+
+    <!-- ── DESTINO ─────────────────────────────────────── -->
+    <div class="floating-input destination-input"
+         [class.confirmado]="destinoConfirmado"
+         [class.activo]="pasoActivo === 'destino' && !destinoConfirmado">
+      <span class="ubicacion-badge destino-badge">DEST</span>
+      <input
+        class="direccion-input"
+        type="text"
+        [(ngModel)]="direccionDestinoInput"
+        placeholder="Ej: Cll 13 con Crr 20"
+        [disabled]="destinoConfirmado"
+        (keyup.enter)="buscarDestinoAproximado()"
+      />
+      <div class="input-actions">
+        <button class="btn-pedir icon-only" type="button"
+                (click)="buscarDestinoAproximado()"
+                [disabled]="buscandoRuta || destinoConfirmado"
+                aria-label="Buscar destino aproximado">
+          <ion-icon *ngIf="!buscandoRuta" name="search-outline"></ion-icon>
+          <span *ngIf="buscandoRuta">...</span>
+        </button>
+        <button type="button" class="icon-action clear"
+                *ngIf="destinoConfirmado && !rutaTrazada"
+                (click)="limpiarDestinoSeleccionado()"
+                [disabled]="buscandoRuta"
+                aria-label="Quitar destino seleccionado">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6L18 18M18 6L6 18"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-action danger compass"
+                (click)="usarUbicacionActualComoDestino()"
+                [disabled]="buscandoRuta"
+                aria-label="Usar mi ubicacion actual como destino">
+          <ion-icon name="compass-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="coincidencias-lista" *ngIf="coincidenciasDestino.length > 1">
+      <button type="button" class="coincidencia-item"
+              *ngFor="let opcion of coincidenciasDestino; let i = index"
+              (click)="seleccionarCoincidenciaDestino(i)">
+        <span class="coincidencia-label">{{ opcion.etiqueta }}</span>
+        <span class="coincidencia-distancia">{{ opcion.distancia }}</span>
+      </button>
+    </div>
+
+    <div class="confirmacion-ubicacion" *ngIf="tieneDestinoMarcado() && !destinoConfirmado">
+      <button type="button" class="confirmar-btn" (click)="confirmarDestinoDefinitivo()">
+        Confirmar destino definitivo
+      </button>
+    </div>
+
+    <section class="pedido-extra" *ngIf="formularioPedidoListo() && !rutaTrazada">
+      <div class="pedido-extra-header">
+        <strong>Cuéntanos qué necesitas</strong>
+        <span>Solo lo esencial para que el domiciliario sepa cómo ayudarte.</span>
+      </div>
+
+      <label class="pedido-textarea-wrap">
+        <span class="pedido-label">Descripción del encargo</span>
+        <textarea
+          class="pedido-textarea"
+          [(ngModel)]="detallePedidoInput"
+          rows="3"
+          maxlength="220"
+          placeholder="Ej: recoger un paquete pequeño, pagar en efectivo al recoger y entregarlo en portería."
+        ></textarea>
+        <small class="pedido-hint">Obligatorio. Explica qué debe recoger, entregar o gestionar.</small>
+      </label>
+
+      <div class="pedido-grid-mini">
+        <div class="pedido-opciones-card">
+          <span class="pedido-label">Método de pago</span>
+          <div class="segmentado-mini">
+            <button type="button" [class.activo]="metodoPago === 'efectivo'" (click)="metodoPago = 'efectivo'">Efectivo</button>
+            <button type="button" [class.activo]="metodoPago === 'transferencia'" (click)="metodoPago = 'transferencia'">Transferencia</button>
+          </div>
+        </div>
+
+        <div class="pedido-opciones-card">
+          <span class="pedido-label">¿Dónde se paga?</span>
+          <div class="segmentado-mini">
+            <button type="button" [class.activo]="lugarPago === 'recogida'" (click)="lugarPago = 'recogida'">Recogida</button>
+            <button type="button" [class.activo]="lugarPago === 'entrega'" (click)="lugarPago = 'entrega'">Entrega</button>
+            <button type="button" [class.activo]="lugarPago === 'anticipado'" (click)="lugarPago = 'anticipado'">Anticipado</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="solicitar-bar" *ngIf="origenConfirmado && destinoConfirmado && !rutaTrazada">
+      <button type="button" class="solicitar-btn"
+              (click)="solicitarPedido()"
+              [disabled]="trazandoRuta || buscandoRuta || !detallePedidoValido()">
+        <ion-icon name="navigate-outline"></ion-icon>
+        <span>{{ trazandoRuta ? 'Calculando ruta...' : 'Solicitar pedido' }}</span>
+      </button>
+    </div>
+
+    <div class="busqueda-activa" *ngIf="buscandoRuta">
+      <div class="busqueda-header">
+        <ion-spinner name="crescent"></ion-spinner>
+        <span>Ubicando direccion, espera un momento...</span>
+      </div>
+      <div class="busqueda-barra" aria-hidden="true">
+        <span></span>
+      </div>
+    </div>
+
+    <p class="estado-busqueda" *ngIf="busquedaMensaje" [class.error]="busquedaError" [class.ocultando]="busquedaMensajeOcultando">
+      {{ busquedaMensaje }}
+    </p>
+
+    <div class="espera-delivery" *ngIf="esperandoDelivery">
+      <ion-spinner name="crescent"></ion-spinner>
+      <div class="espera-texto">
+        <strong>Pedido solicitado</strong>
+        <span>Estamos esperando un delivery disponible...</span>
+      </div>
+    </div>
+
+    </div>
+
+  </section>
+
+  <div class="menu-backdrop" *ngIf="menuAbierto" (click)="cerrarMenu()"></div>
+
+  <div class="profile-menu" [class.open]="menuAbierto">
+    <div class="pedidos-indicador" *ngIf="hayPedidosHechos" aria-label="Pedidos realizados">
+      <ion-icon name="receipt-outline" aria-hidden="true"></ion-icon>
+      <span>{{ cantidadPedidosHechos }}</span>
+    </div>
+
+    <button
+      class="compass-button"
+      type="button"
+      (click)="centrarMapaEnMiPosicion()"
+      aria-label="Centrar mapa en mi ubicacion"
+    >
+      <ion-icon name="compass-outline" aria-hidden="true"></ion-icon>
+    </button>
+
+    <button class="avatar-button" type="button" (click)="toggleMenu()" aria-label="Abrir menu de usuario">
+      <svg viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff7a66"></stop>
+            <stop offset="100%" stop-color="#e74c3c"></stop>
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="31" fill="url(#avatarBg)"></circle>
+        <circle cx="32" cy="24" r="11" fill="#ffe6e1"></circle>
+        <path d="M12 56c3-10 11-16 20-16s17 6 20 16" fill="#ffe6e1"></path>
+        <circle cx="32" cy="32" r="30" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"></circle>
+      </svg>
+    </button>
+
+    <div class="dropdown">
+      <div class="menu-title">
+        <span class="burger-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </div>
+      <button class="menu-item" type="button" (click)="abrirMiInformacion()">Mi informacion</button>
+      <button class="menu-item" type="button" (click)="cerrarSesion()">Cerrar sesion</button>
+    </div>
+  </div>
+
+
+  <section class="visor-3d-overlay" *ngIf="visor3DAbierto" (dblclick)="cerrarVisor3D()">
+    <button type="button" class="visor-3d-cerrar" (click)="cerrarVisor3D()" aria-label="Cerrar visor 3D">X</button>
+    <div #visor3DHost class="visor-3d-host" (click)="$event.stopPropagation()"></div>
+
+    <div class="visor-3d-slider-y-wrap" (dblclick)="$event.stopPropagation()" (click)="$event.stopPropagation()">
+      <input
+        class="visor-3d-slider-y"
+        type="range"
+        min="-120"
+        max="120"
+        step="1"
+        [value]="sliderTilt"
+        (input)="onTiltSliderChange($any($event.target).value)"
+        aria-label="Rotar personaje vertical"
+      />
+    </div>
+
+    <div class="visor-3d-slider-x-wrap" (dblclick)="$event.stopPropagation()" (click)="$event.stopPropagation()">
+      <input
+        class="visor-3d-slider-x"
+        type="range"
+        min="-180"
+        max="180"
+        step="1"
+        [value]="sliderYaw"
+        (input)="onYawSliderChange($any($event.target).value)"
+        aria-label="Rotar personaje horizontal"
+      />
+    </div>
+    <p class="visor-3d-tip">Desliza: abajo para giro horizontal y derecha para giro vertical. Doble clic para cerrar.</p>
+  </section>
+
+  <app-mi-informacion
+    *ngIf="mostrarInfo"
+    [usuario]="usuarioActual"
+    (cerrar)="cerrarPanelInformacion()"
+    (actualizado)="cargarInformacionUsuario()"
+  ></app-mi-informacion>
+</ion-content>

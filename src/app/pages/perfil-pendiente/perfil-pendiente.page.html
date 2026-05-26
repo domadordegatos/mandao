@@ -1,0 +1,56 @@
+<ion-content class="pendiente-content">
+  <div class="pendiente-container">
+    <div class="status-icon">
+      <ion-icon name="hourglass-outline"></ion-icon>
+    </div>
+
+    <h2>Solicitud en Revision</h2>
+    <p class="subtitle">Tu solicitud de repartidor esta en proceso de validacion.</p>
+
+    <div class="info-box" *ngIf="usuario">
+      <div class="info-row">
+        <span class="label">Correo</span>
+        <span class="value">{{ usuario.correo }}</span>
+      </div>
+      <div class="info-row" *ngIf="usuario.nombre">
+        <span class="label">Nombre</span>
+        <span class="value">{{ usuario.nombre }}</span>
+      </div>
+      <div class="info-row" *ngIf="usuario.telefono">
+        <span class="label">Telefono</span>
+        <span class="value">{{ usuario.telefono }}</span>
+      </div>
+      <div class="info-row" *ngIf="usuario.placa">
+        <span class="label">Placa</span>
+        <span class="value">{{ usuario.placa }}</span>
+      </div>
+      <div class="info-row" *ngIf="usuario.documento">
+        <span class="label">Documento</span>
+        <span class="value">{{ usuario.documento }}</span>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="badge">1</div>
+        <div>
+          <h4>Verificacion</h4>
+          <p>Estamos validando tu informacion y documentos.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="badge">2</div>
+        <div>
+          <h4>Aprobacion</h4>
+          <p>Recibiras una notificacion apenas tu perfil sea aprobado.</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-secondary" type="button" (click)="logout()">
+      Cerrar sesion
+    </button>
+
+    <p class="contact">Si necesitas ayuda: soporte@mandao.com</p>
+  </div>
+</ion-content>

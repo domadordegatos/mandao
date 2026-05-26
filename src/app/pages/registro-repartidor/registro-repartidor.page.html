@@ -1,0 +1,103 @@
+<ion-content class="repartidor-content">
+  <div class="repartidor-container">
+
+    <button class="btn-back" type="button" (click)="irAAtras()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </button>
+
+    <h2>Ser Repartidor</h2>
+    <p>Completa tu perfil para unirte al equipo</p>
+
+    <!-- Foto de Perfil -->
+    <div class="foto-section">
+      <div class="foto-circle" (click)="seleccionarFotoPerfil()">
+        <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="Foto de perfil" />
+        <ion-icon *ngIf="!fotoPerfil" name="camera-outline"></ion-icon>
+      </div>
+      <button class="foto-label" type="button" (click)="seleccionarFotoPerfil()">
+        {{ fotoPerfil ? 'Cambiar foto' : 'Agregar foto' }}
+      </button>
+    </div>
+
+    <!-- Formulario -->
+    <form [formGroup]="formulario" (ngSubmit)="guardarPerfilRepartidor()">
+
+      <!-- Nombre -->
+      <div class="input-field" [class.has-error]="nombre?.invalid && nombre?.touched">
+        <ion-icon name="person-outline"></ion-icon>
+        <input formControlName="nombre" type="text" placeholder="Nombre completo" />
+      </div>
+      <small class="error-text" *ngIf="nombre?.invalid && nombre?.touched">
+        <span *ngIf="nombre?.errors?.['required']">Nombre requerido</span>
+        <span *ngIf="nombre?.errors?.['minlength']">Mínimo 3 caracteres</span>
+      </small>
+
+      <!-- Teléfono -->
+      <div class="input-field" [class.has-error]="telefono?.invalid && telefono?.touched">
+        <ion-icon name="call-outline"></ion-icon>
+        <input formControlName="telefono" type="tel" placeholder="Teléfono (10 dígitos)" />
+      </div>
+      <small class="error-text" *ngIf="telefono?.invalid && telefono?.touched">
+        <span *ngIf="telefono?.errors?.['required']">Teléfono requerido</span>
+        <span *ngIf="telefono?.errors?.['pattern']">Teléfono inválido (mín 10 dígitos)</span>
+      </small>
+
+      <!-- Placa -->
+      <div class="input-field" [class.has-error]="placa?.invalid && placa?.touched">
+        <ion-icon name="bicycle-outline"></ion-icon>
+        <input formControlName="placa" type="text" placeholder="Placa del vehiculo" maxlength="6" (input)="normalizarPlaca($event)" />
+      </div>
+      <small class="error-text" *ngIf="placa?.invalid && placa?.touched">
+        <span *ngIf="placa?.errors?.['required']">Placa requerida</span>
+        <span *ngIf="placa?.errors?.['maxlength']">La placa no puede tener mas de 6 caracteres</span>
+        <span *ngIf="placa?.errors?.['pattern']">Solo letras y numeros (maximo 6)</span>
+      </small>
+
+      <!-- Documento -->
+      <div class="input-field" [class.has-error]="documento?.invalid && documento?.touched">
+        <ion-icon name="id-card-outline"></ion-icon>
+        <input formControlName="documento" type="text" placeholder="Número de documento" />
+      </div>
+      <small class="error-text" *ngIf="documento?.invalid && documento?.touched">
+        <span *ngIf="documento?.errors?.['required']">Documento requerido</span>
+      </small>
+
+      <div class="input-field" [class.has-error]="sexo?.invalid && sexo?.touched">
+        <ion-icon name="male-female-outline"></ion-icon>
+        <div class="sexo-selector" role="radiogroup" aria-label="Sexo">
+          <button
+            type="button"
+            class="sexo-option"
+            [class.active]="sexo?.value === 'hombre'"
+            (click)="seleccionarSexo('hombre')"
+          >
+            Hombre
+          </button>
+          <button
+            type="button"
+            class="sexo-option"
+            [class.active]="sexo?.value === 'mujer'"
+            (click)="seleccionarSexo('mujer')"
+          >
+            Mujer
+          </button>
+        </div>
+      </div>
+      <small class="error-text" *ngIf="sexo?.invalid && sexo?.touched">
+        <span *ngIf="sexo?.errors?.['required']">El sexo es obligatorio</span>
+      </small>
+
+      <!-- Botón Guardar -->
+      <button class="btn" type="submit" [disabled]="formulario.invalid || cargando">
+        <ion-spinner *ngIf="cargando" name="crescent"></ion-spinner>
+        <span *ngIf="!cargando">Guardar y Enviar Solicitud</span>
+      </button>
+
+    </form>
+
+    <p class="info-text">
+      Tu solicitud será revisada por nuestro equipo. Te notificaremos cuando sea aprobada.
+    </p>
+
+  </div>
+</ion-content>

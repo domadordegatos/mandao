@@ -1,0 +1,71 @@
+<ion-content class="usuario-content">
+  <div class="usuario-container">
+
+    <button class="btn-back" type="button" (click)="irAAtras()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </button>
+
+    <h2>Completar perfil</h2>
+    <p>Para pedir en Mandao necesitamos tus datos basicos</p>
+
+    <form [formGroup]="formulario" (ngSubmit)="guardarPerfilUsuario()">
+      <div class="input-field" [class.has-error]="nombre?.invalid && nombre?.touched">
+        <ion-icon name="person-outline"></ion-icon>
+        <input formControlName="nombre" type="text" placeholder="Nombre completo" />
+      </div>
+      <small class="error-text" *ngIf="nombre?.invalid && nombre?.touched">
+        <span *ngIf="nombre?.errors?.['required']">Nombre requerido</span>
+        <span *ngIf="nombre?.errors?.['minlength']">Minimo 3 caracteres</span>
+      </small>
+
+      <div class="input-field" [class.has-error]="telefono?.invalid && telefono?.touched">
+        <ion-icon name="call-outline"></ion-icon>
+        <input formControlName="telefono" type="tel" placeholder="Telefono (min 10 digitos)" />
+      </div>
+      <small class="error-text" *ngIf="telefono?.invalid && telefono?.touched">
+        <span *ngIf="telefono?.errors?.['required']">Telefono requerido</span>
+        <span *ngIf="telefono?.errors?.['pattern']">Telefono invalido</span>
+      </small>
+
+      <div class="input-field" [class.has-error]="documento?.invalid && documento?.touched">
+        <ion-icon name="id-card-outline"></ion-icon>
+        <input formControlName="documento" type="text" placeholder="Numero de documento" />
+      </div>
+      <small class="error-text" *ngIf="documento?.invalid && documento?.touched">
+        <span *ngIf="documento?.errors?.['required']">Documento requerido</span>
+        <span *ngIf="documento?.errors?.['minlength']">Documento invalido</span>
+      </small>
+
+      <div class="input-field" [class.has-error]="sexo?.invalid && sexo?.touched">
+        <ion-icon name="male-female-outline"></ion-icon>
+        <div class="sexo-selector" role="radiogroup" aria-label="Sexo">
+          <button
+            type="button"
+            class="sexo-option"
+            [class.active]="sexo?.value === 'hombre'"
+            (click)="seleccionarSexo('hombre')"
+          >
+            Hombre
+          </button>
+          <button
+            type="button"
+            class="sexo-option"
+            [class.active]="sexo?.value === 'mujer'"
+            (click)="seleccionarSexo('mujer')"
+          >
+            Mujer
+          </button>
+        </div>
+      </div>
+      <small class="error-text" *ngIf="sexo?.invalid && sexo?.touched">
+        <span *ngIf="sexo?.errors?.['required']">El sexo es obligatorio</span>
+      </small>
+
+      <button class="btn" type="submit" [disabled]="formulario.invalid || cargando">
+        <ion-spinner *ngIf="cargando" name="crescent"></ion-spinner>
+        <span *ngIf="!cargando">Guardar perfil</span>
+      </button>
+    </form>
+
+  </div>
+</ion-content>

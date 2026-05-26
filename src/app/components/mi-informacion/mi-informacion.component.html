@@ -1,0 +1,58 @@
+<div class="info-backdrop" (click)="cerrarPanel()">
+  <section class="info-panel" (click)="$event.stopPropagation()">
+    <div class="avatar-wrap">
+      <div class="avatar" (click)="seleccionarFotoPerfil()">
+        <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="Foto de perfil" />
+        <ion-icon *ngIf="!fotoPerfil" name="person-circle-outline"></ion-icon>
+      </div>
+      <button type="button" class="foto-btn" (click)="seleccionarFotoPerfil()">Cambiar foto</button>
+    </div>
+
+    <h3>Mi informacion</h3>
+
+    <form [formGroup]="formulario" class="edit-form">
+      <div class="field">
+        <label>Correo (editable)</label>
+        <input type="email" formControlName="correo" placeholder="correo@ejemplo.com" />
+      </div>
+      <small class="error" *ngIf="correo?.invalid && correo?.touched">Correo invalido</small>
+
+      <div class="field">
+        <label>Celular (editable)</label>
+        <input type="tel" formControlName="telefono" placeholder="3001234567" />
+      </div>
+      <small class="error" *ngIf="telefono?.invalid && telefono?.touched">Celular invalido (minimo 10 digitos)</small>
+
+      <div class="info-list">
+        <div class="row">
+          <span class="key">Nombre</span>
+          <span class="value">{{ obtenerTexto(usuario?.nombre) }}</span>
+        </div>
+        <div class="row">
+          <span class="key">Documento</span>
+          <span class="value">{{ obtenerTexto(usuario?.documento) }}</span>
+        </div>
+        <div class="row">
+          <span class="key">Tipo</span>
+          <span class="value">{{ obtenerTexto(usuario?.tipo) }}</span>
+        </div>
+        <div class="row">
+          <span class="key">Placa</span>
+          <span class="value">{{ obtenerTexto(usuario?.placa) }}</span>
+        </div>
+        <div class="row">
+          <span class="key">Fecha de creacion</span>
+          <span class="value">{{ obtenerFechaCreacion() }}</span>
+        </div>
+      </div>
+    </form>
+
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" (click)="cerrarPanel()">Cerrar</button>
+      <button type="button" class="btn btn-primary" [disabled]="formulario.invalid || cargando" (click)="guardarCambios()">
+        <ion-spinner *ngIf="cargando" name="crescent"></ion-spinner>
+        <span *ngIf="!cargando">Guardar cambios</span>
+      </button>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,113 @@
+<ion-content class="registro-content">
+  <div class="registro-container">
+    <div class="profile-img" aria-hidden="true"></div>
+
+    <div *ngIf="paso === 1">
+      <h2>Crear cuenta</h2>
+      <p>Unete a Mandao en segundos</p>
+
+      <form [formGroup]="formulario" (ngSubmit)="registrarConCorreo()">
+        <div class="input-field" [class.has-error]="correo?.invalid && correo?.touched">
+          <ion-icon name="mail-outline"></ion-icon>
+          <input formControlName="correo" type="email" placeholder="correo@ejemplo.com" required />
+        </div>
+        <small class="error-text" *ngIf="correo?.invalid && correo?.touched">
+          <span *ngIf="correo?.errors?.['required']">El correo es requerido</span>
+          <span *ngIf="correo?.errors?.['email']">Ingresa un correo valido</span>
+        </small>
+
+        <div class="input-field" [class.has-error]="contrasena?.invalid && contrasena?.touched">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <input
+            formControlName="contrasena"
+            [type]="mostrarContrasena ? 'text' : 'password'"
+            placeholder="Contrasena"
+            required
+          />
+          <button type="button" class="toggle-password" (click)="toggleContrasena()">
+            {{ mostrarContrasena ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+        <small class="error-text" *ngIf="contrasena?.invalid && contrasena?.touched">
+          <span *ngIf="contrasena?.errors?.['required']">La contrasena es requerida</span>
+          <span *ngIf="contrasena?.errors?.['minlength']">Minimo 6 caracteres</span>
+        </small>
+
+        <div class="input-field" [class.has-error]="confirmarContrasena?.invalid && confirmarContrasena?.touched">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+          <input
+            formControlName="confirmarContrasena"
+            [type]="mostrarConfirmar ? 'text' : 'password'"
+            placeholder="Confirmar contrasena"
+            required
+          />
+          <button type="button" class="toggle-password" (click)="toggleConfirmar()">
+            {{ mostrarConfirmar ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+        <small class="error-text" *ngIf="confirmarContrasena?.invalid && confirmarContrasena?.touched">
+          <span *ngIf="confirmarContrasena?.errors?.['required']">Confirma tu contrasena</span>
+          <span *ngIf="formulario.errors?.['noCoinciden']">Las contrasenas no coinciden</span>
+        </small>
+
+        <button class="btn" type="submit" [disabled]="formulario.invalid || cargando">
+          <ion-spinner *ngIf="cargando" name="crescent"></ion-spinner>
+          <span *ngIf="!cargando">Crear cuenta</span>
+        </button>
+
+        <button class="btn btn-google" type="button" (click)="registrarConGoogle()" [disabled]="cargando">
+          <ion-icon name="logo-google"></ion-icon>
+          <span>Registrate con Google</span>
+        </button>
+
+        <div class="options">
+          Ya tienes cuenta?
+          <button type="button" class="link-button" (click)="irALogin()">Inicia sesion</button>
+        </div>
+      </form>
+    </div>
+
+    <div *ngIf="paso === 2">
+      <h2>Como quieres ingresar hoy?</h2>
+      <p>Selecciona si entras como usuario o como delivery</p>
+
+      <div class="tipo-usuario-container">
+        <div
+          class="tipo-card"
+          [class.selected]="tipoARegistrar === 'usuario'"
+          [class.filling]="tipoARegistrar === 'usuario' && procesandoTipo"
+          [class.blocked]="procesandoTipo"
+          (click)="seleccionarTipoYContinuar('usuario')"
+        >
+          <div class="fill-layer"></div>
+          <div class="tipo-content">
+            <div class="tipo-icon"><ion-icon name="person-outline"></ion-icon></div>
+            <h2 class="tipo-title">Usuario</h2>
+            <p class="tipo-description">Soy cliente, quiero pedir entregas</p>
+          </div>
+        </div>
+
+        <div
+          class="tipo-card"
+          [class.selected]="tipoARegistrar === 'repartidor'"
+          [class.filling]="tipoARegistrar === 'repartidor' && procesandoTipo"
+          [class.blocked]="procesandoTipo"
+          (click)="seleccionarTipoYContinuar('repartidor')"
+        >
+          <div class="fill-layer"></div>
+          <div class="tipo-content">
+            <div class="tipo-icon"><ion-icon name="bicycle-outline"></ion-icon></div>
+            <h2 class="tipo-title">Quiero ser Delivery</h2>
+            <p class="tipo-description">Soy repartidor, quiero ganar dinero</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="options options-step-two">
+        <button type="button" class="back-button" (click)="cerrarSesionDesdeSeleccion()" [disabled]="procesandoTipo">
+          Cerrar sesion
+        </button>
+      </div>
+    </div>
+  </div>
+</ion-content>

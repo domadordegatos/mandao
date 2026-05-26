@@ -1,0 +1,223 @@
+@import '../../../theme/colors.scss';
+
+$soft-bg: #f1f2f4;
+$soft-shadow-dark: #cfd3d9;
+$soft-shadow-light: #ffffff;
+
+.login-content {
+  --background: #{$soft-bg};
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+ion-content.login-content::part(scroll) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 28px 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+ion-content.login-content::part(scroll)::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.login-container {
+  font-family: 'Poppins', sans-serif;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 10px 6px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  margin: 0 auto;
+
+  h2 {
+    color: #{$color-black};
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  p {
+    color: #555;
+    font-size: 0.92rem;
+    margin-bottom: 24px;
+  }
+}
+
+.profile-img {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #{$color-red} 0%, #{$color-red-dark} 100%);
+  box-shadow:
+    inset 8px 8px 14px rgba(0, 0, 0, 0.2),
+    inset -8px -8px 14px rgba(255, 255, 255, 0.28);
+  position: relative;
+
+  &::after {
+    content: 'M';
+    color: #{$color-white};
+    font-size: 36px;
+    font-weight: 700;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+form {
+  display: block;
+}
+
+.input-field {
+  position: relative;
+  margin-bottom: 14px;
+
+  input {
+    width: 100%;
+    padding: 12px 84px 12px 44px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: #{$soft-bg};
+    box-shadow:
+      inset 6px 6px 10px #{$soft-shadow-dark},
+      inset -6px -6px 10px #{$soft-shadow-light};
+    font-size: 0.95rem;
+    color: #{$color-black};
+    outline: none;
+    transition: border-color 0.2s ease;
+
+    &::placeholder {
+      color: #6b7280;
+    }
+
+    &:focus {
+      border-color: rgba(231, 76, 60, 0.55);
+    }
+  }
+
+  ion-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #616161;
+    font-size: 18px;
+  }
+
+  .toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #{$color-red-dark};
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px;
+  }
+
+  &.has-error input {
+    border-color: rgba(231, 76, 60, 0.75);
+  }
+}
+
+.error-text {
+  text-align: left;
+  display: block;
+  font-size: 0.76rem;
+  color: #{$color-red-dark};
+  margin: -6px 0 10px 4px;
+}
+
+.btn {
+  width: 100%;
+  border: none;
+  border-radius: 18px;
+  padding: 12px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  box-shadow:
+    6px 6px 14px #{$soft-shadow-dark},
+    -6px -6px 14px #{$soft-shadow-light};
+
+  ion-spinner {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+.btn[type='submit'] {
+  background: linear-gradient(135deg, #{$color-red} 0%, #{$color-red-dark} 100%);
+  color: #{$color-white};
+}
+
+.btn-google {
+  background: #{$color-white};
+  color: #{$color-black};
+  border: 1px solid #e5e7eb;
+
+  ion-icon {
+    font-size: 18px;
+    color: #db4437;
+  }
+}
+
+.options {
+  margin-top: 16px;
+  font-size: 0.84rem;
+  color: #4b5563;
+
+  .link-button {
+    border: none;
+    background: transparent;
+    color: #{$color-black};
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    margin-left: 2px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  ion-content.login-content::part(scroll) {
+    padding: 22px 16px;
+  }
+
+  .login-container {
+    padding: 6px 2px;
+  }
+}

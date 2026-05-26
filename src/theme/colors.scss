@@ -1,0 +1,55 @@
+// MANDAO Color Scheme
+// Clear colors: Red, White, Black
+
+// Primary Colors
+$color-red: #E74C3C;
+$color-red-dark: #C0392B;
+$color-red-light: #FF5252;
+
+$color-white: #FFFFFF;
+$color-black: #1F1F1F;
+
+// Secondary Colors
+$color-gray-light: #F5F5F5;
+$color-gray-medium: #BDBDBD;
+$color-gray-dark: #2C3E50;
+
+// Status Colors
+$color-success: #27AE60;
+$color-warning: #F39C12;
+$color-danger: #E74C3C;
+$color-info: #3498DB;
+
+// Semantic Colors
+$color-primary: $color-red;
+$color-secondary: $color-black;
+$color-background: $color-gray-light;
+$color-text: $color-black;
+$color-text-light: $color-gray-dark;
+$color-border: $color-gray-medium;
+
+// Export as CSS variables
+:root {
+  --color-red: #{$color-red};
+  --color-red-dark: #{$color-red-dark};
+  --color-red-light: #{$color-red-light};
+  
+  --color-white: #{$color-white};
+  --color-black: #{$color-black};
+  
+  --color-gray-light: #{$color-gray-light};
+  --color-gray-medium: #{$color-gray-medium};
+  --color-gray-dark: #{$color-gray-dark};
+  
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-danger: #{$color-danger};
+  --color-info: #{$color-info};
+  
+  --color-primary: #{$color-primary};
+  --color-secondary: #{$color-secondary};
+  --color-background: #{$color-background};
+  --color-text: #{$color-text};
+  --color-text-light: #{$color-text-light};
+  --color-border: #{$color-border};
+}

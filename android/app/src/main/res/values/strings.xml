@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mandao</string>
+    <string name="title_activity_main">Mandao</string>
+    <string name="package_name">com.mandao.app</string>
+    <string name="custom_url_scheme">com.mandao.app</string>
+</resources>

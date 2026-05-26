@@ -1,0 +1,55 @@
+<ion-content class="login-content">
+  <div class="login-container">
+    <div class="profile-img" aria-hidden="true"></div>
+    <h2>Mandao</h2>
+    <p>Inicia sesion para continuar</p>
+
+    <form [formGroup]="formulario" (ngSubmit)="loginConCorreo()">
+      <div class="input-field" [class.has-error]="correo?.invalid && correo?.touched">
+        <ion-icon name="person-outline"></ion-icon>
+        <input
+          formControlName="correo"
+          type="email"
+          placeholder="correo@ejemplo.com"
+          required
+        />
+      </div>
+      <small class="error-text" *ngIf="correo?.invalid && correo?.touched">
+        <span *ngIf="correo?.errors?.['required']">El correo es requerido</span>
+        <span *ngIf="correo?.errors?.['email']">Ingresa un correo valido</span>
+      </small>
+
+      <div class="input-field" [class.has-error]="contrasena?.invalid && contrasena?.touched">
+        <ion-icon name="lock-closed-outline"></ion-icon>
+        <input
+          formControlName="contrasena"
+          [type]="mostrarContrasena ? 'text' : 'password'"
+          placeholder="Contrasena"
+          required
+        />
+        <button type="button" class="toggle-password" (click)="toggleContrasena()">
+          {{ mostrarContrasena ? 'Ocultar' : 'Mostrar' }}
+        </button>
+      </div>
+      <small class="error-text" *ngIf="contrasena?.invalid && contrasena?.touched">
+        <span *ngIf="contrasena?.errors?.['required']">La contrasena es requerida</span>
+        <span *ngIf="contrasena?.errors?.['minlength']">Minimo 6 caracteres</span>
+      </small>
+
+      <button class="btn" type="submit" [disabled]="formulario.invalid || cargando">
+        <ion-spinner *ngIf="cargando" name="crescent"></ion-spinner>
+        <span *ngIf="!cargando">Entrar</span>
+      </button>
+
+      <button class="btn btn-google" type="button" (click)="loginConGoogle()" [disabled]="cargando">
+        <ion-icon name="logo-google"></ion-icon>
+        <span>Continuar con Google</span>
+      </button>
+
+      <div class="options">
+        Olvidaste tu contrasena?
+        <button type="button" class="link-button" (click)="irARegistro()">o Registrate</button>
+      </div>
+    </form>
+  </div>
+</ion-content>
